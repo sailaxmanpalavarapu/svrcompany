@@ -1,0 +1,61 @@
+{
+  "hosting": {
+    "domain": "srivenkateshwaraonlinemoneyservices.in",
+    "publicDir": "public_html",
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/index.html",
+        "type": 301
+      }
+    ],
+    "security": {
+      "ssl": {
+        "enabled": true,
+        "type": "letsencrypt"
+      },
+      "hsts": {
+        "enabled": true,
+        "maxAge": 31536000,
+        "includeSubDomains": true,
+        "preload": true
+      }
+    },
+    "performance": {
+      "caching": {
+        "enabled": true,
+        "html": "1h",
+        "css": "1y",
+        "js": "1y",
+        "images": "1y"
+      },
+      "compression": {
+        "gzip": true,
+        "brotli": true
+      },
+      "cdn": {
+        "enabled": true,
+        "provider": "cloudflare"
+      }
+    },
+    "php": {
+      "version": "8.1",
+      "settings": {
+        "memory_limit": "256M",
+        "upload_max_filesize": "32M",
+        "post_max_size": "32M"
+      }
+    },
+    "deployment": {
+      "autoInstall": true,
+      "preDeploy": [
+        "npm install",
+        "npm run build"
+      ],
+      "postDeploy": [
+        "chmod -R 755 public_html",
+        "chown -R www-data:www-data public_html"
+      ]
+    }
+  }
+}
